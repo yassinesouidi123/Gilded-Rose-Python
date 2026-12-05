@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 AGED_BRIE = "Aged Brie"
 BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert"
 SULFURAS = "Sulfuras, Hand of Ragnaros"
@@ -8,16 +7,20 @@ MIN_QUALITY = 0
 BACKSTAGE_FIRST_THRESHOLD = 11
 BACKSTAGE_SECOND_THRESHOLD = 6
 
+
 def increase_quality(item):
-    if item.quality < MAX_QUALITY :
+    if item.quality < MAX_QUALITY:
         item.quality += 1
 
+
 def decrease_quality(item):
-    if item.quality > MIN_QUALITY :
+    if item.quality > MIN_QUALITY:
         item.quality -= 1
+
 
 def is_expired(item):
     return item.sell_in < 0
+
 
 def update_normal_item(item):
     decrease_quality(item)
@@ -25,11 +28,13 @@ def update_normal_item(item):
     if is_expired(item):
         decrease_quality(item)
 
+
 def update_aged_brie(item):
     increase_quality(item)
     item.sell_in -= 1
     if is_expired(item):
         increase_quality(item)
+
 
 def update_backstage_passes(item):
     increase_quality(item)
@@ -41,20 +46,26 @@ def update_backstage_passes(item):
     if is_expired(item):
         item.quality = MIN_QUALITY
 
+
 def update_sulfuras(item):
     pass  # legendary item never changes
 
-UPDATERS = {AGED_BRIE : update_aged_brie , BACKSTAGE_PASSES : update_backstage_passes , SULFURAS : update_sulfuras}
+
+UPDATERS = {
+    AGED_BRIE: update_aged_brie,
+    BACKSTAGE_PASSES: update_backstage_passes,
+    SULFURAS: update_sulfuras,
+}
 
 
-class GildedRose():
+class GildedRose:
 
     def __init__(self, items):
         self.items = items
 
     def update_quality(self):
         for item in self.items:
-            item_update = UPDATERS.get(item.name , update_normal_item)
+            item_update = UPDATERS.get(item.name, update_normal_item)
             item_update(item)
 
 
