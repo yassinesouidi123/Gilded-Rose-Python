@@ -9,7 +9,7 @@ BACKSTAGE_FIRST_THRESHOLD = 11
 BACKSTAGE_SECOND_THRESHOLD = 6
 
 
-class GildedRose(object):
+class GildedRose():
 
     def __init__(self, items):
         self.items = items
