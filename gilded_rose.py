@@ -14,9 +14,11 @@ def increase_quality(item):
         item.quality += 1
 
 
-def decrease_quality(item):
-    if item.quality > MIN_QUALITY:
-        item.quality -= 1
+def decrease_quality(item, amount=1):
+    # Decrease quality without going below the minimum
+    for _ in range(amount):
+        if item.quality > MIN_QUALITY:
+            item.quality -= 1
 
 
 def is_expired(item):
@@ -51,19 +53,19 @@ def update_backstage_passes(item):
 def update_sulfuras(item):
     pass  # legendary item never changes
 
+
 def update_conjured(item):
-    decrease_quality(item)
-    decrease_quality(item)
+    decrease_quality(item, 2)
     item.sell_in -= 1
     if is_expired(item):
-        decrease_quality(item)
-        decrease_quality(item)
+        decrease_quality(item, 2)
 
 
 UPDATERS = {
     AGED_BRIE: update_aged_brie,
     BACKSTAGE_PASSES: update_backstage_passes,
-    SULFURAS: update_sulfuras,CONJURED : update_conjured
+    SULFURAS: update_sulfuras,
+    CONJURED: update_conjured,
 }
 
 
