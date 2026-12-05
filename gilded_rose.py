@@ -16,6 +16,34 @@ def decrease_quality(item):
     if item.quality > MIN_QUALITY :
         item.quality -= 1
 
+def is_expired(item):
+    return item.sell_in < 0
+
+def update_normal_item(item):
+    decrease_quality(item)
+    item.sell_in -= 1
+    if is_expired(item):
+        decrease_quality(item)
+
+def update_aged_brie(item):
+    increase_quality(item)
+    item.sell_in -= 1
+    if is_expired(item):
+        increase_quality(item)
+
+def update_backstage_passes(item):
+    increase_quality(item)
+    if item.sell_in < BACKSTAGE_FIRST_THRESHOLD:
+        increase_quality(item)
+    if item.sell_in < BACKSTAGE_SECOND_THRESHOLD:
+        increase_quality(item)
+    item.sell_in -= 1
+    if is_expired(item):
+        item.quality = MIN_QUALITY
+
+def update_sulfuras(item):
+    pass  # legendary item never changes
+
 
 class GildedRose():
 
@@ -24,24 +52,14 @@ class GildedRose():
 
     def update_quality(self):
         for item in self.items:
-            if item.name == AGED_BRIE or item.name == BACKSTAGE_PASSES :
-                increase_quality(item)
-                if item.name == BACKSTAGE_PASSES:
-                    if item.sell_in < BACKSTAGE_FIRST_THRESHOLD:
-                        increase_quality(item)
-                    if item.sell_in < BACKSTAGE_SECOND_THRESHOLD:
-                        increase_quality(item)
-            elif item.name != SULFURAS :
-                decrease_quality(item)
-            if item.name != SULFURAS:
-                item.sell_in -= 1
-            if item.sell_in < MIN_QUALITY:
-                if item.name == AGED_BRIE :
-                    increase_quality(item)
-                elif item.name == BACKSTAGE_PASSES :
-                    item.quality = MIN_QUALITY
-                elif item.name != SULFURAS :
-                    decrease_quality(item)
+            if item.name == AGED_BRIE:
+                update_aged_brie(item)
+            elif item.name == BACKSTAGE_PASSES:
+                update_backstage_passes(item)
+            elif item.name == SULFURAS:
+                update_sulfuras(item)
+            else:
+                update_normal_item(item)
 
 
 class Item:
