@@ -36,14 +36,12 @@ class GildedRose():
             if item.name != SULFURAS:
                 item.sell_in -= 1
             if item.sell_in < MIN_QUALITY:
-                if item.name != AGED_BRIE:
-                    if item.name != BACKSTAGE_PASSES:
-                        if item.name != SULFURAS:
-                            decrease_quality(item)
-                    else:
-                        item.quality = 0
-                else:
+                if item.name == AGED_BRIE :
                     increase_quality(item)
+                elif item.name == BACKSTAGE_PASSES :
+                    item.quality = MIN_QUALITY
+                elif item.name != SULFURAS :
+                    decrease_quality(item)
 
 
 class Item:
