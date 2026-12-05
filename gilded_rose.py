@@ -3,6 +3,11 @@ AGED_BRIE = "Aged Brie"
 BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert"
 SULFURAS = "Sulfuras, Hand of Ragnaros"
 
+MAX_QUALITY = 50
+MIN_QUALITY = 0
+BACKSTAGE_FIRST_THRESHOLD = 11
+BACKSTAGE_SECOND_THRESHOLD = 6
+
 
 class GildedRose(object):
 
@@ -38,6 +43,7 @@ class GildedRose(object):
                 else:
                     if item.quality < 50:
                         item.quality = item.quality + 1
+
 
 class Item:
     def __init__(self, name, sell_in, quality):
