@@ -44,6 +44,8 @@ def update_backstage_passes(item):
 def update_sulfuras(item):
     pass  # legendary item never changes
 
+UPDATERS = {AGED_BRIE : update_aged_brie , BACKSTAGE_PASSES : update_backstage_passes , SULFURAS : update_sulfuras}
+
 
 class GildedRose():
 
@@ -52,14 +54,8 @@ class GildedRose():
 
     def update_quality(self):
         for item in self.items:
-            if item.name == AGED_BRIE:
-                update_aged_brie(item)
-            elif item.name == BACKSTAGE_PASSES:
-                update_backstage_passes(item)
-            elif item.name == SULFURAS:
-                update_sulfuras(item)
-            else:
-                update_normal_item(item)
+            item_update = UPDATERS.get(item.name , update_normal_item)
+            item_update(item)
 
 
 class Item:
