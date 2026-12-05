@@ -24,16 +24,15 @@ class GildedRose():
 
     def update_quality(self):
         for item in self.items:
-            if item.name != AGED_BRIE and item.name != BACKSTAGE_PASSES:
-                if item.name != SULFURAS:
-                    decrease_quality(item)
-            else:
+            if item.name == AGED_BRIE or item.name == BACKSTAGE_PASSES :
                 increase_quality(item)
                 if item.name == BACKSTAGE_PASSES:
                     if item.sell_in < BACKSTAGE_FIRST_THRESHOLD:
                         increase_quality(item)
                     if item.sell_in < BACKSTAGE_SECOND_THRESHOLD:
                         increase_quality(item)
+            elif item.name != SULFURAS :
+                decrease_quality(item)
             if item.name != SULFURAS:
                 item.sell_in -= 1
             if item.sell_in < MIN_QUALITY:
