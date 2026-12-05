@@ -8,6 +8,14 @@ MIN_QUALITY = 0
 BACKSTAGE_FIRST_THRESHOLD = 11
 BACKSTAGE_SECOND_THRESHOLD = 6
 
+def increase_quality(item):
+    if item.quality < MAX_QUALITY :
+        item.quality += 1
+
+def decrease_quality(item):
+    if item.quality > MIN_QUALITY :
+        item.quality -= 1
+
 
 class GildedRose():
 
@@ -17,32 +25,26 @@ class GildedRose():
     def update_quality(self):
         for item in self.items:
             if item.name != AGED_BRIE and item.name != BACKSTAGE_PASSES:
-                if item.quality > MIN_QUALITY:
-                    if item.name != SULFURAS:
-                        item.quality -= 1
+                if item.name != SULFURAS:
+                    decrease_quality(item)
             else:
-                if item.quality < MAX_QUALITY:
-                    item.quality += 1
-                    if item.name == BACKSTAGE_PASSES:
-                        if item.sell_in < BACKSTAGE_FIRST_THRESHOLD:
-                            if item.quality < MAX_QUALITY:
-                                item.quality += 1
-                        if item.sell_in < BACKSTAGE_SECOND_THRESHOLD:
-                            if item.quality < MAX_QUALITY:
-                                item.quality += 1
+                increase_quality(item)
+                if item.name == BACKSTAGE_PASSES:
+                    if item.sell_in < BACKSTAGE_FIRST_THRESHOLD:
+                        increase_quality(item)
+                    if item.sell_in < BACKSTAGE_SECOND_THRESHOLD:
+                        increase_quality(item)
             if item.name != SULFURAS:
                 item.sell_in -= 1
             if item.sell_in < MIN_QUALITY:
                 if item.name != AGED_BRIE:
                     if item.name != BACKSTAGE_PASSES:
-                        if item.quality > MIN_QUALITY:
-                            if item.name != SULFURAS:
-                                item.quality -= 1
+                        if item.name != SULFURAS:
+                            decrease_quality(item)
                     else:
                         item.quality = 0
                 else:
-                    if item.quality < MAX_QUALITY:
-                        item.quality += 1
+                    increase_quality(item)
 
 
 class Item:
