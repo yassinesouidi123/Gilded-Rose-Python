@@ -6,6 +6,7 @@ NORMAL_ITEM = "+5 Dexterity Vest"
 AGED_BRIE = "Aged Brie"
 SULFURAS = "Sulfuras, Hand of Ragnaros"
 BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert"
+CONJURED = "Conjured Mana Cake"
 
 
 def update(name, sell_in, quality):
@@ -84,5 +85,23 @@ def test_backstage_pass_quality_drops_to_zero_after_concert():
     (10, 49),  # +2 capped
     (5, 48),   # +3 capped
 ])
+
 def test_backstage_pass_quality_never_exceeds_fifty(sell_in, quality):
     assert update(BACKSTAGE_PASS, sell_in, quality).quality == 50
+
+def test_conjured_item_degrades_twice_as_fast():
+    item = update(CONJURED, 5, 10)
+    assert (item.sell_in, item.quality) == (4, 8)
+
+
+def test_conjured_item_degrades_four_times_as_fast_after_sell_date():
+    item = update(CONJURED, 0, 10)
+    assert (item.sell_in, item.quality) == (-1, 6)
+
+
+def test_conjured_item_quality_is_never_negative():
+    assert update(CONJURED, 5, 1).quality == 0
+
+
+def test_conjured_item_quality_is_never_negative_after_sell_date():
+    assert update(CONJURED, 0, 3).quality == 0

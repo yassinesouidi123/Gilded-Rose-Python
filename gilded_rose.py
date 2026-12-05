@@ -1,6 +1,7 @@
 AGED_BRIE = "Aged Brie"
 BACKSTAGE_PASSES = "Backstage passes to a TAFKAL80ETC concert"
 SULFURAS = "Sulfuras, Hand of Ragnaros"
+CONJURED = "Conjured Mana Cake"
 
 MAX_QUALITY = 50
 MIN_QUALITY = 0
@@ -50,11 +51,19 @@ def update_backstage_passes(item):
 def update_sulfuras(item):
     pass  # legendary item never changes
 
+def update_conjured(item):
+    decrease_quality(item)
+    decrease_quality(item)
+    item.sell_in -= 1
+    if is_expired(item):
+        decrease_quality(item)
+        decrease_quality(item)
+
 
 UPDATERS = {
     AGED_BRIE: update_aged_brie,
     BACKSTAGE_PASSES: update_backstage_passes,
-    SULFURAS: update_sulfuras,
+    SULFURAS: update_sulfuras,CONJURED : update_conjured
 }
 
 
